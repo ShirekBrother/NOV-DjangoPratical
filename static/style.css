@@ -1,0 +1,110 @@
+/* Import Modern Google Font */
+@import url('https://googleapis.com');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06);
+    --card-hover-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.2);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+/* Glassmorphic Sticky Navbar */
+.navbar-custom {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.9rem 0;
+}
+
+.navbar-brand {
+    letter-spacing: -0.5px;
+    font-size: 1.35rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 4px;
+    left: 50%;
+    background: #818cf8;
+    transition: all 0.25s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 70%;
+}
+
+/* Vibrant Hero Section with Floating Animation */
+.hero-gradient {
+    background: var(--primary-gradient);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-gradient::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.hero-rocket {
+    animation: floatIcon 4s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.25));
+}
+
+/* Modern Feature Cards */
+.hover-card {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: var(--card-shadow) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--card-hover-shadow) !important;
+    border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+/* Smooth Pill Buttons */
+.btn {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Footer Polish */
+.footer-custom {
+    background-color: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
