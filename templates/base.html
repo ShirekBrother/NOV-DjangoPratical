@@ -5,16 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}My Django Site{% endblock %}</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <!-- Your Custom CSS -->
+    
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    <!-- Sticky Glass Navbar -->
+  
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="/">
@@ -34,20 +30,31 @@
         </div>
     </nav>
 
-    <!-- Dynamic Page Content -->
+    
     <main class="container my-5 flex-grow-1">
+        <!-- Alert Messages (Red for errors, Green for success) -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show rounded-3 shadow-sm fw-semibold mb-4" role="alert">
+                    <i class="bi {% if message.tags == 'error' %}bi-exclamation-triangle-fill{% else %}bi-check-circle-fill{% endif %} me-2"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
         {% block content %}
         {% endblock %}
     </main>
 
-    <!-- Footer -->
+    
     <footer class="footer-custom text-white-50 py-4 mt-auto">
         <div class="container text-center">
             <small>&copy; 2026 MySite &bull; Built with Django & Bootstrap 5</small>
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://jsdelivr.net"></script>
+    
+   
 </body>
 </html>
